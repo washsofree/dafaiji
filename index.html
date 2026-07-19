@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>打飞机游戏</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="game-header">
+            <div class="level-info">关卡: <span id="level">1</span></div>
+            <div class="score-info">分数: <span id="score">0</span></div>
+            <div class="kill-info">击杀: <span id="kill-count">0</span>/<span id="kill-target">100</span></div>
+        </div>
+        <canvas id="gameCanvas"></canvas>
+        <div class="game-ui">
+            <div class="health-bar">
+                <div class="health-label">血量</div>
+                <div class="health-bar-container">
+                    <div class="health-fill" id="healthFill"></div>
+                </div>
+            </div>
+            <div class="skill-bar">
+                <div class="skill" id="skillE" title="回复20点血量（冷却5秒）">
+                    <span class="skill-key">E</span>
+                    <span class="skill-name">回血</span>
+                    <span class="skill-desc">回复20血</span>
+                    <div class="skill-cooldown" id="cooldownE"></div>
+                </div>
+                <div class="skill" id="skillQ" title="召唤2架小飞机跟随作战（持续20秒，冷却5秒）">
+                    <span class="skill-key">Q</span>
+                    <span class="skill-name">僚机</span>
+                    <span class="skill-desc">召唤2架</span>
+                    <div class="skill-cooldown" id="cooldownQ"></div>
+                </div>
+                <div class="skill" id="skillX" title="向正前方发射150颗子弹（需击杀25架敌机充能）">
+                    <span class="skill-key">X</span>
+                    <span class="skill-name">大招</span>
+                    <span class="skill-desc">150发子弹</span>
+                    <div class="skill-cooldown" id="cooldownX"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mobile-controls">
+            <div class="dpad">
+                <div class="dpad-btn dpad-up" id="dpadUp">↑</div>
+                <div class="dpad-btn dpad-left" id="dpadLeft">←</div>
+                <div class="dpad-btn dpad-right" id="dpadRight">→</div>
+                <div class="dpad-btn dpad-down" id="dpadDown">↓</div>
+            </div>
+            
+            <div class="shoot-area" id="shootArea">
+                <span class="shoot-hint">射击</span>
+            </div>
+            
+            <div class="mobile-skills">
+                <div class="mobile-skill" id="mobileE">
+                    <span class="mobile-skill-key">E</span>
+                    <span class="mobile-skill-name">回血</span>
+                </div>
+                <div class="mobile-skill" id="mobileQ">
+                    <span class="mobile-skill-key">Q</span>
+                    <span class="mobile-skill-name">僚机</span>
+                </div>
+                <div class="mobile-skill" id="mobileX">
+                    <span class="mobile-skill-key">X</span>
+                    <span class="mobile-skill-name">大招</span>
+                </div>
+            </div>
+        </div>
+        <div class="game-over" id="gameOver">
+            <div class="game-over-content">
+                <h2 id="gameOverTitle">游戏结束</h2>
+                <p>最终分数: <span id="finalScore">0</span></p>
+                <button id="restartBtn">重新开始</button>
+            </div>
+        </div>
+        <div class="level-clear" id="levelClear">
+            <div class="level-clear-content">
+                <h2>关卡完成!</h2>
+                <p>准备进入下一关</p>
+                <button id="nextLevelBtn">继续</button>
+            </div>
+        </div>
+        <div class="start-screen" id="startScreen">
+            <div class="start-content">
+                <h1>打飞机游戏</h1>
+                <p>操作说明:</p>
+                <ul>
+                    <li><strong>键盘:</strong> W/A/S/D 移动，鼠标左键射击</li>
+                    <li><strong>触屏:</strong> 方向键移动，右侧按钮射击和技能</li>
+                    <li>E - 回血（回复20血，冷却5秒）</li>
+                    <li>Q - 召唤僚机（2架小飞机，持续20秒，冷却5秒）</li>
+                    <li>X - 大招（向正前方发射150颗子弹，需击杀25架敌机充能）</li>
+                </ul>
+                <p style="margin-top: 15px; font-size: 14px;">敌机兵种:</p>
+                <ul style="font-size: 12px;">
+                    <li><span style="color:#6c5ce7">紫色</span> 普通机 - 标准敌人</li>
+                    <li><span style="color:#00b894">绿色</span> 高速机 - 速度快，难以躲避</li>
+                    <li><span style="color:#e17055">橙色</span> 重型机 - 体型大，伤害高</li>
+                    <li><span style="color:#fdcb6e">黄色</span> 小型机 - 体型小，容易漏掉</li>
+                </ul>
+                <button id="startBtn">开始游戏</button>
+            </div>
+        </div>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>

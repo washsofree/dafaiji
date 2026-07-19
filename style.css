@@ -1,0 +1,392 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Arial', sans-serif;
+    overflow: hidden;
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.game-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.game-header {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 10px;
+    color: white;
+    font-size: 18px;
+}
+
+.level-info, .score-info, .kill-info {
+    background: rgba(0, 0, 0, 0.5);
+    padding: 8px 16px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+#gameCanvas {
+    border: 2px solid #00ffff;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+    background: #0a0a1a;
+}
+
+.game-ui {
+    margin-top: 15px;
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+.health-bar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.health-label {
+    color: #ff6b6b;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.health-bar-container {
+    width: 200px;
+    height: 20px;
+    background: #333;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid #ff6b6b;
+}
+
+.health-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, #ff4757, #ff6b6b);
+    transition: width 0.3s ease;
+}
+
+.skill-bar {
+    display: flex;
+    gap: 20px;
+}
+
+.skill {
+    position: relative;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 10px 15px;
+    border-radius: 10px;
+    border: 2px solid #4ecdc4;
+    color: white;
+    text-align: center;
+    min-width: 60px;
+}
+
+.skill-key {
+    display: block;
+    font-size: 20px;
+    font-weight: bold;
+    color: #4ecdc4;
+}
+
+.skill-name {
+    display: block;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.skill-desc {
+    display: block;
+    font-size: 10px;
+    margin-top: 3px;
+    color: #aaa;
+}
+
+.skill-cooldown {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 8px;
+    transition: width 0.1s linear;
+}
+
+.game-over, .level-clear, .start-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.game-over-content, .level-clear-content, .start-content {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    padding: 40px 60px;
+    border-radius: 20px;
+    border: 2px solid #00ffff;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.3);
+}
+
+.start-content {
+    max-width: 400px;
+}
+
+.start-content h1 {
+    color: #00ffff;
+    font-size: 36px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+}
+
+.start-content p {
+    color: #fff;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.start-content ul {
+    text-align: left;
+    color: #aaa;
+    margin-bottom: 25px;
+    line-height: 1.8;
+}
+
+.game-over-content h2, .level-clear-content h2 {
+    color: #ff4757;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.level-clear-content h2 {
+    color: #2ed573;
+}
+
+.game-over-content p, .level-clear-content p {
+    color: #fff;
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+button {
+    background: linear-gradient(90deg, #4ecdc4, #44a08d);
+    border: none;
+    color: white;
+    padding: 12px 30px;
+    font-size: 16px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(78, 205, 196, 0.5);
+}
+
+.mobile-controls {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 200px;
+    padding: 20px;
+    box-sizing: border-box;
+    pointer-events: none;
+}
+
+@media (max-width: 800px), (max-height: 650px) {
+    .mobile-controls {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+    }
+    
+    .game-ui {
+        position: fixed;
+        top: 10px;
+        left: 10px;
+        right: 10px;
+        flex-direction: row;
+        justify-content: space-between;
+        margin-top: 0;
+    }
+    
+    .game-header {
+        position: fixed;
+        top: 50px;
+        left: 10px;
+        gap: 15px;
+        font-size: 14px;
+    }
+    
+    #gameCanvas {
+        width: 100%;
+        height: 100%;
+        border: none;
+        border-radius: 0;
+    }
+    
+    .game-container {
+        width: 100%;
+        height: 100vh;
+    }
+    
+    .health-bar-container {
+        width: 100px;
+        height: 15px;
+    }
+    
+    .skill-bar {
+        gap: 10px;
+    }
+    
+    .skill {
+        min-width: 45px;
+        padding: 8px 10px;
+    }
+    
+    .skill-key {
+        font-size: 16px;
+    }
+    
+    .skill-name, .skill-desc {
+        font-size: 10px;
+    }
+}
+
+.dpad {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    pointer-events: auto;
+}
+
+.dpad-btn {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    background: rgba(78, 205, 196, 0.3);
+    border: 2px solid #4ecdc4;
+    border-radius: 10px;
+    color: white;
+    font-size: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+}
+
+.dpad-btn:active {
+    background: rgba(78, 205, 196, 0.6);
+}
+
+.dpad-up {
+    top: 0;
+    left: 40px;
+}
+
+.dpad-left {
+    top: 40px;
+    left: 0;
+}
+
+.dpad-right {
+    top: 40px;
+    left: 80px;
+}
+
+.dpad-down {
+    top: 80px;
+    left: 40px;
+}
+
+.shoot-area {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    background: rgba(255, 107, 107, 0.2);
+    border: 2px solid rgba(255, 107, 107, 0.5);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: auto;
+    touch-action: manipulation;
+}
+
+.shoot-area:active {
+    background: rgba(255, 107, 107, 0.4);
+}
+
+.shoot-hint {
+    color: rgba(255, 107, 107, 0.8);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.mobile-skills {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: auto;
+}
+
+.mobile-skill {
+    width: 60px;
+    height: 60px;
+    background: rgba(0, 0, 0, 0.6);
+    border: 2px solid #4ecdc4;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+}
+
+.mobile-skill:active {
+    background: rgba(78, 205, 196, 0.3);
+    transform: scale(0.95);
+}
+
+.mobile-skill-key {
+    color: #4ecdc4;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.mobile-skill-name {
+    color: white;
+    font-size: 10px;
+    margin-top: 2px;
+}
